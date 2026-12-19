@@ -1,5 +1,7 @@
 package de.pianoflow.ui.learn
 
+import de.pianoflow.data.DisplayMode
+
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
