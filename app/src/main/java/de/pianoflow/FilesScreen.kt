@@ -173,7 +173,6 @@ fun AddFileDialog(songId: String = "", defaultName: String = "", onClose: () -> 
         uri = u; picked = "Eingefügtes Bild"
         if (name.isBlank()) name = "Eingefügtes Bild"
     }
-    fun fromClipboard() {
         val clip = (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).primaryClip
         val u = (0 until (clip?.itemCount ?: 0)).mapNotNull { clip?.getItemAt(it)?.uri }.firstOrNull()
         if (u != null) takePaste(u)
@@ -282,7 +281,6 @@ fun SongFilesSection(songId: String, songTitle: String) {
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { pickImage.launch("image/*") }) { Text("🖼️ Bild aus Galerie") }
             OutlinedButton(onClick = { pickAny.launch(arrayOf("*/*")) }) { Text("📄 Von überall") }
-                    OutlinedButton(onClick = { fromClipboard() }) { Text("📋 Zwischenablage") }
         }
         LinkedFilesBlock(songId, large = false)
     }
