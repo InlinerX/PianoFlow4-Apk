@@ -197,7 +197,6 @@ fun AddFileDialog(songId: String = "", defaultName: String = "", onClose: () -> 
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = { pickImage.launch("image/*") }) { Text("🖼️ Bild aus Galerie") }
                     OutlinedButton(onClick = { pickAny.launch(arrayOf("*/*")) }) { Text("📄 Von überall") }
-                    OutlinedButton(onClick = { fromClipboard() }) { Text("📋 Zwischenablage") }
                 }
                 PasteField { takePaste(it) }
                 Text(if (uri == null) "Noch nichts ausgewählt." else "Ausgewählt: $picked", style = MaterialTheme.typography.bodySmall)
