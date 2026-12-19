@@ -173,11 +173,6 @@ fun AddFileDialog(songId: String = "", defaultName: String = "", onClose: () -> 
         uri = u; picked = "Eingefügtes Bild"
         if (name.isBlank()) name = "Eingefügtes Bild"
     }
-        val clip = (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).primaryClip
-        val u = (0 until (clip?.itemCount ?: 0)).mapNotNull { clip?.getItemAt(it)?.uri }.firstOrNull()
-        if (u != null) takePaste(u)
-        else Toast.makeText(ctx, "In der Zwischenablage ist kein Bild. Tippe unten ins Feld und wähle das Bild in der Tastatur.", Toast.LENGTH_LONG).show()
-    }
     fun take(u: Uri?) {
         if (u == null) return
         pasted = null
